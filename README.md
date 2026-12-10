@@ -24,6 +24,9 @@ python3 -m unittest
 正常样例首条结果为 `G-RICE+P-LENT`。异常样例命令报告结构化输入错误。
 可在已配置 pytest 的测试环境中运行 `pytest -q`。
 
+`deltas` 每页除变更游标外，还给出 `pending`、`pending_ids` 和 `published_generation`：
+尚未上柜的批号按当前已发布粮册的成员范围核对，回退后依旧准确。详见 [变更发布](docs/releases.md)。
+
 ## 业务流程
 
 - 08:20 导入每个供应批的原料和交叉接触声明。

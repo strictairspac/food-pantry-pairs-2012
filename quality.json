@@ -54,7 +54,14 @@
         "tests/test_deltas.py::DeltaTests.test_draft_ahead_is_reset_after_publish",
         "tests/test_deltas.py::DeltaTests.test_bad_cursor_and_limit_fail_structurally",
         "tests/test_deltas.py::DeltaTests.test_viewer_cannot_read_draft_metadata",
-        "tests/test_deltas.py::DeltaTests.test_rollback_requires_explicit_existing_target"
+        "tests/test_deltas.py::DeltaTests.test_rollback_requires_explicit_existing_target",
+        "tests/test_pending.py::PendingShelfTests.test_rollback_leaves_new_lots_awaiting_shelf",
+        "tests/test_pending.py::PendingShelfTests.test_publish_shelves_everything_and_clears_the_list",
+        "tests/test_pending.py::PendingShelfTests.test_retry_and_continued_paging_after_shelving_stay_consistent",
+        "tests/test_pending.py::PendingShelfTests.test_withdrawn_head_is_awaiting_until_the_shelf_drops_it",
+        "tests/test_pending.py::PendingShelfTests.test_superseded_versions_are_not_reported_pending",
+        "tests/test_pending.py::PendingShelfTests.test_concurrent_windows_page_the_whole_draft_within_the_deadline",
+        "tests/test_pending.py::PendingShelfTests.test_cursor_outside_the_draft_is_rejected_and_replays_are_identical"
       ]
     },
     {
@@ -153,6 +160,14 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "回退后再按变更高水位判断，滞留在柜外的批次被误报为已上柜",
+      "test": "tests/test_pending.py::PendingShelfTests.test_rollback_leaves_new_lots_awaiting_shelf"
+    },
+    {
+      "risk": "同一批号旧版本仍被列为待上柜，清单重复",
+      "test": "tests/test_pending.py::PendingShelfTests.test_superseded_versions_are_not_reported_pending"
     }
   ]
 }
